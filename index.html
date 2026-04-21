@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<title>Sistema de Picking</title>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Sistema de Picking</h1>
+      <div class="subtitle" id="header-subtitle">Separação por caixa</div>
+    </header>
+    <main>
+      <!-- Tela 1: Scan da caixa -->
+      <section id="screen-scan" class="screen active">
+        <div class="abertura-icon">
+          <img src="images/caixa.png" alt="Ícone de caixa">
+        </div>
+        <label for="box-input">Código da Caixa</label>
+        <input type="text" id="box-input" placeholder="Ex: CX-001" autocomplete="off" />
+        <button class="btn btn-primary" id="btn-scan">Iniciar Picking</button>
+        <p class="hint">Caixas de teste: CX-001, CX-002</p>
+      </section>
+
+      <!-- Tela 2: Bipar item -->
+      <section id="screen-pick" class="screen">
+        <div class="progress">
+          <span id="progress-text">Item 1 de 4</span>
+          <span class="box-code" id="progress-box">CX-000</span>
+        </div>
+
+        <div class="address-card">
+          <div class="label">Endereço</div>
+          <div class="address" id="item-address">A-00-00</div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-row">
+            <span class="k">Tamanho</span>
+            <span class="v" id="item-sku">—</span>
+          </div>
+          <div class="product-row">
+            <span class="k">Produto</span>
+            <span class="v" id="item-name" style="text-align:right;max-width:60%">—</span>
+          </div>
+          <div class="product-row">
+            <span class="k">Quantidade</span>
+            <span class="qty-badge" id="item-qty">0</span>
+          </div>
+        </div>
+
+        <button class="btn btn-success" id="btn-bip">BIPAR</button>
+        <div class="btn-group">
+          <button class="btn btn-warning" id="btn-out"><img src="images/aviso.png" alt="">Falta em Estoque</button>
+          <button class="btn btn-danger" id="btn-dmg"><img src="images/perto.png" alt="">Peças Danificadas</button>
+        </div>
+      </section>
+
+      <!-- Tela 3: Finalização -->
+      <section id="screen-finish" class="screen">
+        <div class="finish-status">
+          <div class="icon" id="finish-icon">✓</div>
+          <h2 id="finish-title">Caixa Completa</h2>
+          <p id="finish-msg">Todos os itens foram bipados.</p>
+        </div>
+
+        <div class="summary">
+          <div class="summary-row"><span>Caixa</span><span class="v" id="sum-box">—</span></div>
+          <div class="summary-row"><span>Total de itens</span><span class="v" id="sum-total">0</span></div>
+          <div class="summary-row"><span>Bipados</span><span class="v green" id="sum-picked">0</span></div>
+          <div class="summary-row"><span>Falta em estoque</span><span class="v orange" id="sum-missing">0</span></div>
+          <div class="summary-row"><span>Danificados</span><span class="v red" id="sum-damaged">0</span></div>
+        </div>
+
+        <button class="btn btn-primary" id="btn-close">Fechar Caixa</button>
+        <button class="btn btn-ghost" id="btn-restart">Nova Caixa</button>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
